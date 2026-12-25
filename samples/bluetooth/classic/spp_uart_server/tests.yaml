@@ -11,6 +11,8 @@ common:
     - uart
 tests:
   sample.bluetooth.classic.spp_uart_server:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     platform_allow:
       - native_sim/native/64

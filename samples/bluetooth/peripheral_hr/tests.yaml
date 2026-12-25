@@ -6,6 +6,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.peripheral_hr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -52,7 +54,10 @@ tests:
       - qemu_cortex_m3
     extra_args:
       - CONF_FILE=prj_minimal.conf
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
   sample.bluetooth.peripheral_hr.bt_ll_sw_split.minimal:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - bbc_microbit
@@ -67,6 +72,8 @@ tests:
       - CONF_FILE=prj_minimal.conf
       - EXTRA_CONF_FILE=overlay-bt_ll_sw_split-minimal.conf
   sample.bluetooth.peripheral_hr.bt_ll_sw_split.extended:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim
@@ -79,6 +86,8 @@ tests:
       - nrf52840dk/nrf52840
     extra_args: EXTRA_CONF_FILE=overlay-extended.conf
   sample.bluetooth.peripheral_hr.multicore.bt_ll_sw_split.extended:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp
@@ -103,6 +112,8 @@ tests:
     extra_conf_files:
       - overlay-extended.conf
   sample.bluetooth.peripheral_hr.bt_ll_sw_split.phy_coded:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim
@@ -116,6 +127,8 @@ tests:
     extra_args: EXTRA_CONF_FILE=overlay-phy_coded.conf
     sysbuild: true
   sample.bluetooth.peripheral_hr.multicore.bt_ll_sw_split.phy_coded:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp
@@ -154,6 +167,8 @@ tests:
     extra_conf_files:
       - overlay-static_callbacks.conf
   sample.bluetooth.peripheral_hr_rv32m1_vega_openisa_rv32m1_ri5cy:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [rv32m1_vega/openisa_rv32m1/ri5cy, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth
     build_only: true

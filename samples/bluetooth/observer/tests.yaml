@@ -6,6 +6,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.observer:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -18,6 +20,7 @@ tests:
   sample.bluetooth.observer.extended:
     extra_args:
       - CONF_FILE="prj_extended.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -25,6 +28,8 @@ tests:
     integration_platforms:
       - qemu_cortex_m3
   sample.bluetooth.observer.extended.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     extra_args:
       - CONF_FILE="prj_extended.conf"
       - EXTRA_CONF_FILE="overlay-bt_ll_sw_split.conf"
@@ -34,6 +39,8 @@ tests:
     integration_platforms:
       - nrf52840dk/nrf52840
   sample.bluetooth.observer.extended.bbc_microbit.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     extra_args:
       - CONF_FILE="prj_extended.conf"
       - EXTRA_CONF_FILE="debug.conf;overlay_bbc_microbit-bt_ll_sw_split.conf"

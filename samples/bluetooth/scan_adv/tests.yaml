@@ -3,6 +3,8 @@ sample:
   description: Demonstrates combined Bluetooth LE Broadcaster & Observer role functionality
 tests:
   sample.bluetooth.scan_adv:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3

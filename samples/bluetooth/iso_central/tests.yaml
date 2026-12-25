@@ -3,12 +3,16 @@ sample:
   name: Bluetooth ISO central (client) sample
 tests:
   sample.bluetooth.iso_central:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow: [qemu_x86, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - qemu_x86
     tags: bluetooth
   sample.bluetooth.iso_central.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3

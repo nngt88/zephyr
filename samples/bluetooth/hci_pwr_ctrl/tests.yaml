@@ -2,6 +2,8 @@ sample:
   name: Bluetooth HCI-based Dynamic Power Control
 tests:
   sample.bluetooth.hci_pwr_ctrl:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - bbc_microbit

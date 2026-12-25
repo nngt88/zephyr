@@ -24,6 +24,8 @@ tests:
     harness: keyboard
     min_flash: 145
   bluetooth.shell.power_control_request:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -32,6 +34,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.path_loss_monitoring:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -40,6 +44,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.subrating:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -48,6 +54,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.extended_feature_set:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -57,6 +65,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.frame_space_update:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -69,6 +79,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.scan_ext_filter_policy:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -77,6 +89,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.decision_based_adv_filtering:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -85,6 +99,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.shorter_connection_intervals:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -95,6 +111,8 @@ tests:
       - CONFIG_BT_LL_SW_SPLIT=n
     build_only: true
   bluetooth.shell.channel_sounding:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -106,7 +124,9 @@ tests:
   bluetooth.shell.shell_br:
     extra_configs:
       - CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
-    extra_args: CONF_FILE="prj_br.conf"
+    extra_args:
+      - CONF_FILE="prj_br.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -121,7 +141,9 @@ tests:
     extra_configs:
       - CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
       - CONFIG_BT_ACCEPT_CONN_AS_CENTRAL=y
-    extra_args: CONF_FILE="prj_br.conf"
+    extra_args:
+      - CONF_FILE="prj_br.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -136,7 +158,9 @@ tests:
     extra_configs:
       - CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
       - CONFIG_BT_DID=y
-    extra_args: CONF_FILE="prj_br.conf"
+    extra_args:
+      - CONF_FILE="prj_br.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -150,7 +174,9 @@ tests:
   bluetooth.shell.shell_br.testing:
     extra_configs:
       - CONFIG_BT_TESTING=y
-    extra_args: CONF_FILE="prj_br.conf"
+    extra_args:
+      - CONF_FILE="prj_br.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - native_sim
       - mimxrt2660_evk/mimxrt2663/cm85
@@ -162,7 +188,9 @@ tests:
       - CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
       - CONFIG_BT_ATT_BR=y
       - CONFIG_BT_GATT_DYNAMIC_DB=y
-    extra_args: CONF_FILE="prj_br.conf"
+    extra_args:
+      - CONF_FILE="prj_br.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
@@ -174,6 +202,8 @@ tests:
     platform_exclude: nrf52dk/nrf52810
     harness: keyboard
   bluetooth.shell.tak:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     build_only: true
     extra_configs:
@@ -183,8 +213,12 @@ tests:
     integration_platforms:
       - native_sim
     build_only: true
-    extra_args: CONFIG_BT_PRIVACY=n
+    extra_args:
+      - CONFIG_BT_PRIVACY=n
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
   bluetooth.shell.iso_sync_receiver_only:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -194,6 +228,8 @@ tests:
       - CONFIG_BT_ISO_CENTRAL=n
       - CONFIG_BT_ISO_PERIPHERAL=n
   bluetooth.shell.ead_without_ext_adv:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -210,8 +246,12 @@ tests:
     integration_platforms:
       - native_sim
     build_only: true
-    extra_args: CONF_FILE="log.conf"
+    extra_args:
+      - CONF_FILE="log.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
   bluetooth.shell.bt_ctlr_dtm:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true
     extra_args:
       - CONFIG_BT_CTLR_DTM_HCI=y
@@ -224,6 +264,8 @@ tests:
 
   # Bluetooth Audio Compile validation tests
   bluetooth.audio.shell: &audio_shell_config
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - native_sim
@@ -235,28 +277,39 @@ tests:
     <<: *audio_shell_config
     extra_args:
       - CONFIG_BT_CONN_DYNAMIC_CALLBACKS=n
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
   bluetooth.audio.shell.no_testing:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_TESTING=n
   bluetooth.audio.shell.no_logs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_LOG=n
   bluetooth.audio.shell.no_vcs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VCP_VOL_REND=n
   bluetooth.audio.shell.no_vocs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VOCS_MAX_INSTANCE_COUNT=0
       - CONFIG_BT_VCP_VOL_REND_VOCS_INSTANCE_COUNT=0
   bluetooth.audio.shell.no_aics:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -264,6 +317,8 @@ tests:
       - CONFIG_BT_VCP_VOL_REND_AICS_INSTANCE_COUNT=0
       - CONFIG_BT_MICP_MIC_DEV_AICS_INSTANCE_COUNT=0
   bluetooth.audio.shell.no_aics_vocs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -273,90 +328,124 @@ tests:
       - CONFIG_BT_VCP_VOL_REND_AICS_INSTANCE_COUNT=0
       - CONFIG_BT_MICP_MIC_DEV_AICS_INSTANCE_COUNT=0
   bluetooth.audio.shell.no_vcp_vol_ctlr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VCP_VOL_CTLR=n
   bluetooth.audio.shell.no_vcs_vcp_vol_ctlr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VCP_VOL_REND=n
       - CONFIG_BT_VCP_VOL_CTLR=n
   bluetooth.audio.shell.vcp_vol_ctlr_no_aics_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VCP_VOL_CTLR_MAX_AICS_INST=0
   bluetooth.audio.shell.vcp_vol_ctlr_no_vocs_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_VCP_VOL_CTLR_MAX_VOCS_INST=0
   bluetooth.audio.shell.no_micp_mic_dev:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MICP_MIC_DEV=n
   bluetooth.audio.shell.no_micp_mic_ctlr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MICP_MIC_CTLR=n
   bluetooth.audio.shell.no_micp_mic_dev_micp_mic_ctlr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MICP_MIC_DEV=n
       - CONFIG_BT_MICP_MIC_CTLR=n
   bluetooth.audio.shell.micp_mic_ctlr_no_aics_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MICP_MIC_CTLR_MAX_AICS_INST=0
   bluetooth.audio.shell.no_mcs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MCS=n
       - CONFIG_BT_MCP_MEDIA_CONTROL_SERVER=n
   bluetooth.audio.shell.no_mcc:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MCC=n
   bluetooth.audio.shell.no_ots:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_OTS=n
   bluetooth.audio.shell.no_mcc_ots:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MCC_OTS=n
   bluetooth.audio.shell.mcc_minimal:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_MCC_MINIMAL=y
   bluetooth.audio.shell.no_otsc:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_OTS=n
       - CONFIG_BT_MCC_OTS=n
   bluetooth.audio.shell.no_pac_snk:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_PAC_SNK=n
   bluetooth.audio.shell.no_pac_src:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_PAC_SRC=n
   bluetooth.audio.shell.only_unicast_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -364,6 +453,8 @@ tests:
       - CONFIG_BT_BAP_BROADCAST_SINK=n
       - CONFIG_BT_BAP_BROADCAST_SOURCE=n
   bluetooth.audio.shell.only_unicast_server:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -371,6 +462,8 @@ tests:
       - CONFIG_BT_BAP_BROADCAST_SINK=n
       - CONFIG_BT_BAP_BROADCAST_SOURCE=n
   bluetooth.audio.shell.only_broadcast_source:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -379,6 +472,8 @@ tests:
       - CONFIG_BT_BAP_BROADCAST_SINK=n
       - CONFIG_BT_ASCS=n
   bluetooth.audio.shell.only_broadcast_sink:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -387,47 +482,65 @@ tests:
       - CONFIG_BT_BAP_UNICAST_CLIENT=n
       - CONFIG_BT_BAP_BROADCAST_SOURCE=n
   bluetooth.audio.shell.no_unicast_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_UNICAST_CLIENT=n
   bluetooth.audio.shell.no_unicast_server:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_UNICAST_SERVER=n
       - CONFIG_BT_HAS=n
   bluetooth.audio.shell.no_server_ase_snk:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_ASCS_MAX_ASE_SNK_COUNT=0
   bluetooth.audio.shell.no_server_ase_src:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_ASCS_MAX_ASE_SRC_COUNT=0
   bluetooth.audio.shell.no_client_ase_snk:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_UNICAST_CLIENT_ASE_SNK_COUNT=0
   bluetooth.audio.shell.no_client_ase_src:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_UNICAST_CLIENT_ASE_SRC_COUNT=0
   bluetooth.audio.shell.no_broadcast_source:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_BROADCAST_SOURCE=n
   bluetooth.audio.shell.no_broadcast_sink:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_BAP_BROADCAST_SINK=n
   bluetooth.audio.shell.no_audio_tx:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -435,6 +548,8 @@ tests:
       - CONFIG_BT_BAP_UNICAST_CLIENT_ASE_SNK_COUNT=0
       - CONFIG_BT_ASCS_MAX_ASE_SRC_COUNT=0
   bluetooth.audio.shell.no_audio_rx:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -442,27 +557,37 @@ tests:
       - CONFIG_BT_BAP_UNICAST_CLIENT_ASE_SRC_COUNT=0
       - CONFIG_BT_ASCS_MAX_ASE_SNK_COUNT=0
   bluetooth.audio.shell.no_has:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_HAS=n
   bluetooth.audio.shell.no_has_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_HAS_CLIENT=n
   bluetooth.audio.shell.no_tbs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CCP_CALL_CONTROL_SERVER=n
       - CONFIG_BT_TBS=n
   bluetooth.audio.shell.only_gtbs:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_TBS_BEARER_COUNT=0
   bluetooth.audio.shell.no_tbs_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -470,27 +595,37 @@ tests:
       - CONFIG_BT_TBS_CLIENT_GTBS=n
       - CONFIG_BT_CCP_CALL_CONTROL_CLIENT=n
   bluetooth.audio.shell.tbs_only_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_TBS_CLIENT_GTBS=n
   bluetooth.audio.shell.gtbs_only_client:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_TBS_CLIENT_TBS=n
       - CONFIG_BT_CCP_CALL_CONTROL_CLIENT_BEARER_COUNT=1
   bluetooth.audio.shell.no_cap_acceptor:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CAP_ACCEPTOR=n
   bluetooth.audio.shell.no_cap_acceptor_set_member:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CAP_ACCEPTOR_SET_MEMBER=n
   bluetooth.audio.shell.only_cap_acceptor:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -498,11 +633,15 @@ tests:
       - CONFIG_BT_CAP_INITIATOR=n
       - CONFIG_BT_CAP_COMMANDER=n
   bluetooth.audio.shell.no_cap_initiator:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CAP_INITIATOR=n
   bluetooth.audio.shell.only_cap_initiator:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -510,16 +649,22 @@ tests:
       - CONFIG_BT_CAP_ACCEPTOR=n
       - CONFIG_BT_CAP_COMMANDER=n
   bluetooth.audio.shell.no_gmap:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_GMAP=n
   bluetooth.audio.shell.no_cap_commander:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CAP_COMMANDER=n
   bluetooth.audio.shell.only_cap_commander:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -527,6 +672,8 @@ tests:
       - CONFIG_BT_CAP_ACCEPTOR=n
       - CONFIG_BT_CAP_INITIATOR=n
   bluetooth.audio.shell.no_lc3:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     <<: *audio_shell_config
     platform_allow:
       - nrf5340dk/nrf5340/cpuapp
@@ -540,6 +687,8 @@ tests:
       - CONFIG_FPU=n
       - CONFIG_LIBLC3=n
   bluetooth.audio.shell.no_usb:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     <<: *audio_shell_config
     platform_allow:
       - nrf5340dk/nrf5340/cpuapp
@@ -553,6 +702,8 @@ tests:
       - CONFIG_USB_DEVICE_STACK=n
       - CONFIG_USBD_AUDIO2_CLASS=n
   bluetooth.native_shell:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true
     extra_args:
       - EXTRA_CONF_FILE=xterm-native-shell.conf
@@ -564,16 +715,22 @@ tests:
       - native_sim
       - nrf52_bsim
   bluetooth.audio.shell.no_ccp_call_control_server:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_BT_CCP_CALL_CONTROL_SERVER=n
   bluetooth.audio.shell.no_assert:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
       - CONFIG_ASSERT=n
   bluetooth.audio.shell.csip_set_member_rank_no_lock_size_on:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -582,6 +739,8 @@ tests:
       - CONFIG_BT_CSIP_SET_MEMBER_LOCK_SUPPORT=n
       - CONFIG_BT_CSIP_SET_MEMBER_RANK_SUPPORT=y
   bluetooth.audio.shell.csip_set_member_lock_no_size:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -589,6 +748,8 @@ tests:
       - CONFIG_BT_CSIP_SET_MEMBER_SIZE_NOTIFIABLE=n
       - CONFIG_BT_CSIP_SET_MEMBER_LOCK_SUPPORT=y
   bluetooth.audio.shell.csip_set_member_rank_only_no_size:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
     <<: *audio_shell_config
     extra_configs:
@@ -612,7 +773,9 @@ tests:
         # second device required, with the same platform and application
         - {}
   bluetooth.shell.silabs_ncp_uart:
-    extra_args: SNIPPET=silabs-ncp-uart
+    extra_args:
+      - SNIPPET=silabs-ncp-uart
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - xg24_rb4186c/efr32mg24b210f1536im48
       - mimxrt2660_evk/mimxrt2663/cm85
@@ -625,6 +788,7 @@ tests:
     extra_args:
       - SNIPPET=silabs-ncp-sdio
       - FILE_SUFFIX=silabs_ncp
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - nucleo_h755zi_q/stm32h755xx/m7
       - mimxrt2660_evk/mimxrt2663/cm85
@@ -637,6 +801,7 @@ tests:
     extra_args:
       - SNIPPET=silabs-ncp-spi
       - FILE_SUFFIX=silabs_ncp
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - nucleo_h755zi_q/stm32h755xx/m7
       - mimxrt2660_evk/mimxrt2663/cm85
@@ -649,6 +814,7 @@ tests:
     extra_args:
       - SNIPPET=silabs-ncp-uart
       - FILE_SUFFIX=silabs_ncp
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - nucleo_h755zi_q/stm32h755xx/m7
       - mimxrt2660_evk/mimxrt2663/cm85

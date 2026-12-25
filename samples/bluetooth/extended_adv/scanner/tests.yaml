@@ -2,6 +2,8 @@ sample:
   name: Bluetooth Extended Advertising Scanner
 tests:
   sample.bluetooth.extended_advertising.scanner:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow: [nrf52840dk/nrf52840, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth

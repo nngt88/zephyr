@@ -2,6 +2,8 @@ sample:
   name: Bluetooth Central HR
 tests:
   sample.bluetooth.central_hr:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     arch_allow: x86
     harness: bluetooth
     tags: bluetooth
@@ -12,9 +14,13 @@ tests:
       - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - bbc_microbit
-    extra_args: CONF_FILE=prj_minimal.conf
+    extra_args:
+      - CONF_FILE=prj_minimal.conf
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     tags: bluetooth
   sample.bluetooth.central_hr.bt_ll_sw_split.extended:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim
@@ -28,6 +34,8 @@ tests:
     extra_args: EXTRA_CONF_FILE=overlay-extended.conf
     tags: bluetooth
   sample.bluetooth.central_hr.multicore.bt_ll_sw_split.extended:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp
@@ -41,6 +49,8 @@ tests:
     tags: bluetooth
     sysbuild: true
   sample.bluetooth.central_hr.bt_ll_sw_split.phy_coded:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim
@@ -54,6 +64,8 @@ tests:
     extra_args: EXTRA_CONF_FILE=overlay-phy_coded.conf
     tags: bluetooth
   sample.bluetooth.central_hr.multicore.bt_ll_sw_split.phy_coded:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp

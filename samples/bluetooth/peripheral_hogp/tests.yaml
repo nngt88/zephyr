@@ -11,7 +11,9 @@ common:
   integration_platforms:
     - native_sim/native/64
 tests:
-  sample.bluetooth.peripheral_hogp: {}
+  sample.bluetooth.peripheral_hogp: {extra_args: [platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt]}
   sample.bluetooth.peripheral_hogp.authentication:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     extra_configs:
       - CONFIG_BT_HIDS_SECURITY_AUTHEN=y

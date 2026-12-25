@@ -3,6 +3,8 @@ sample:
   description: Demonstrates the ETS (Elapsed Time Service) GATT Service
 tests:
   sample.bluetooth.peripheral_ets:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -19,5 +21,7 @@ tests:
       - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - qemu_cortex_m3
-    extra_args: EXTRA_CONF_FILE=overlay-local-time.conf
+    extra_args:
+      - EXTRA_CONF_FILE=overlay-local-time.conf
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     tags: bluetooth

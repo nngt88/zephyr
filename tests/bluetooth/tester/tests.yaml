@@ -4,6 +4,8 @@ common:
 
 tests:
   bluetooth.general.tester:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     platform_allow:
       - qemu_x86
@@ -24,6 +26,8 @@ tests:
       - platform:nrf52_bsim/native:EXTRA_CONF_FILE="overlay-bt_ll_sw_split.conf"
   bluetooth.general.tester.nxp:
     # Disabling monolithic since CI environment doesn't use blobs
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     harness: bluetooth
     platform_allow:
@@ -33,6 +37,8 @@ tests:
     extra_configs:
       - CONFIG_NXP_MONOLITHIC_NBU=n
   bluetooth.general.tester_hci_ipc:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     harness: bluetooth
     platform_allow:
@@ -57,6 +63,7 @@ tests:
       - nrf5340_audio_dk/nrf5340/cpuapp
     extra_args:
       - EXTRA_CONF_FILE="overlay-le-audio.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     tags: bluetooth
     harness: bluetooth
     sysbuild: true
@@ -79,10 +86,14 @@ tests:
       - native_sim
       - nrf52840dk/nrf52840
       - mimxrt2660_evk/mimxrt2663/cm85
-    extra_args: EXTRA_CONF_FILE="overlay-mesh.conf"
+    extra_args:
+      - EXTRA_CONF_FILE="overlay-mesh.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     tags: bluetooth
     harness: bluetooth
   bluetooth.general.tester.legacy_adv:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     platform_allow:
       - qemu_x86
@@ -101,5 +112,6 @@ tests:
     extra_args:
       - EXTRA_CONF_FILE="prj_br.conf"
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     tags: bluetooth
     harness: bluetooth

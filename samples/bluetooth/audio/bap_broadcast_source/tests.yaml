@@ -6,6 +6,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.audio.bap_broadcast_source:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -18,6 +20,8 @@ tests:
       - nrf5340dk/nrf5340/cpuapp
     sysbuild: true
   sample.bluetooth.audio.bap_broadcast_source.nrf5340_audio_dk_cpuapp.fem:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340_audio_dk/nrf5340/cpuapp
@@ -29,6 +33,8 @@ tests:
       - hci_ipc_DTC_OVERLAY_FILE=boards/nrf5340_audio_dk_nrf5340_cpunet_nrf21540_ek.overlay
     sysbuild: true
   sample.bluetooth.audio.bap_broadcast_source.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim

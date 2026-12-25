@@ -2,6 +2,8 @@ sample:
   name: Bluetooth Peripheral Accept List
 tests:
   sample.bluetooth.peripheral_accept_list:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow: [qemu_x86, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth

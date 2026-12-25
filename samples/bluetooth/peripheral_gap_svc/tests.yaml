@@ -6,6 +6,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.peripheral_gap_svc:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3

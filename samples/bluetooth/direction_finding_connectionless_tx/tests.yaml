@@ -2,6 +2,8 @@ sample:
   name: Direction Finding Connectionless Beacon
 tests:
   sample.bluetooth.direction_finding_connectionless:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52833dk/nrf52833
@@ -16,6 +18,8 @@ tests:
       - nrf5340dk/nrf5340/cpuapp
       - nrf54l15dk/nrf54l15/cpuapp
   sample.bluetooth.direction_finding_connectionless.aoa:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     extra_args: EXTRA_CONF_FILE="overlay-aoa.conf"
     platform_allow:

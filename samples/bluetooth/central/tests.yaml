@@ -2,6 +2,8 @@ sample:
   name: Bluetooth Central
 tests:
   sample.bluetooth.central:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -14,6 +16,7 @@ tests:
   sample.bluetooth.central.no_blobs:
     extra_args:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - esp32_devkitc/esp32/procpu
       - esp32s3_devkitc/esp32s3/procpu
@@ -33,6 +36,7 @@ tests:
       - CONFIG_COMPILER_WARNINGS_AS_ERRORS=y
       - CONFIG_LOG=y
       - CONFIG_LOG_TIMESTAMP_64BIT=y
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - mimxrt2660_evk/mimxrt2663/cm85

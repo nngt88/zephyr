@@ -16,6 +16,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.hci_uart_async.nrf5:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52dk/nrf52832

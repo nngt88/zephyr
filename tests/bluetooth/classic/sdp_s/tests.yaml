@@ -23,5 +23,6 @@ tests:
       - sdp
     extra_args:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     timeout: 60
     build_only: true

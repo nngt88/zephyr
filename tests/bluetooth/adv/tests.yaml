@@ -1,5 +1,7 @@
 tests:
   bluetooth.adv:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - nrf52_bsim
       - nrf51dk/nrf51822

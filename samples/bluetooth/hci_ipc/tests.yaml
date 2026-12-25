@@ -3,6 +3,8 @@ sample:
   name: Bluetooth HCI IPC
 tests:
   sample.bluetooth.hci_ipc:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     platform_allow:
@@ -14,6 +16,8 @@ tests:
       - nrf5340dk/nrf5340/cpunet
       - nrf5340_audio_dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso_broadcast.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -26,6 +30,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso_receive.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -38,6 +44,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.bis.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -50,6 +58,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso_central.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -62,6 +72,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso_peripheral.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -74,6 +86,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.cis.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -86,6 +100,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -98,6 +114,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.iso.fem.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -109,6 +127,8 @@ tests:
     integration_platforms:
       - nrf5340_audio_dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.df.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -118,6 +138,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.df.no_phy_coded.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:
@@ -128,6 +150,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   sample.bluetooth.hci_ipc.mesh.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     tags: bluetooth
     extra_args:

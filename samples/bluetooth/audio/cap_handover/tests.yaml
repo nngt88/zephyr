@@ -3,6 +3,8 @@ sample:
   name: Bluetooth Low Energy Common Audio Profile Handover sample
 tests:
   sample.bluetooth.audio.cap_handover:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -16,6 +18,8 @@ tests:
     tags: bluetooth
     sysbuild: true
   sample.bluetooth.audio.cap_handover.bt_ll_sw_split:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52_bsim

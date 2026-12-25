@@ -3,6 +3,8 @@ common:
   harness: keyboard
 tests:
   bluetooth.mesh.mesh_shell:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_x86
       - nrf52840dk/nrf52840

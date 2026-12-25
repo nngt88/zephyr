@@ -2,6 +2,8 @@ sample:
   name: Bluetooth Handsfree Audio Gateway
 tests:
   sample.bluetooth.classic.handsfree.ag:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow:
       - qemu_cortex_m3
@@ -22,6 +24,7 @@ tests:
       - codec
     extra_args:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
   sample.bluetooth.classic.handsfree.ag.nxp_m2_2el_wifi_bt.no_blobs:
     platform_allow:

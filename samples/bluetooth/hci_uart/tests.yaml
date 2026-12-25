@@ -7,6 +7,8 @@ common:
     - bluetooth
 tests:
   sample.bluetooth.hci_uart.nrf5:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52dk/nrf52832
@@ -22,6 +24,8 @@ tests:
       - nrf54l15dk/nrf54l15/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
   sample.bluetooth.hci_uart.nrf52833.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -30,12 +34,16 @@ tests:
     extra_configs:
       - CONFIG_BT_CTLR_DF=y
   sample.bluetooth.hci_uart.nrf5340_netcore.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf5340dk/nrf5340/cpunet, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf5340dk_nrf5340_cpunet_df.overlay
     extra_configs:
       - CONFIG_BT_CTLR_DF=y
   sample.bluetooth.hci_uart.nrf52833.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -45,6 +53,8 @@ tests:
       - CONFIG_BT_CTLR_DF=y
       - CONFIG_BT_CTLR_DTM_HCI_DF_IQ_REPORT=y
   sample.bluetooth.hci_uart.nrf5340_netcore.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf5340dk/nrf5340/cpunet, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf5340dk_nrf5340_cpunet_df.overlay
@@ -52,6 +62,8 @@ tests:
       - CONFIG_BT_CTLR_DF=y
       - CONFIG_BT_CTLR_DTM_HCI_DF_IQ_REPORT=y
   sample.bluetooth.hci_uart.nrf54l15.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -60,6 +72,8 @@ tests:
     extra_configs:
       - CONFIG_BT_CTLR_DF=y
   sample.bluetooth.hci_uart.nrf54l15.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -69,6 +83,8 @@ tests:
       - CONFIG_BT_CTLR_DF=y
       - CONFIG_BT_CTLR_DTM_HCI_DF_IQ_REPORT=y
   sample.bluetooth.hci_uart.nrf5340dk_cpuapp:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340dk/nrf5340/cpuapp
@@ -76,6 +92,8 @@ tests:
     integration_platforms:
       - nrf5340dk/nrf5340/cpuapp
   sample.bluetooth.hci_uart.nrf5340_audio_dk_cpuapp.fem:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf5340_audio_dk/nrf5340/cpuapp
@@ -84,6 +102,8 @@ tests:
       - nrf5340_audio_dk/nrf5340/cpuapp
     extra_args: DTC_OVERLAY_FILE=./boards/nrf5340_audio_dk_nrf5340_cpuapp_nrf21540_ek.overlay
   sample.bluetooth.hci_uart.nrf52833.all:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -92,6 +112,8 @@ tests:
       - EXTRA_CONF_FILE=overlay-all-bt_ll_sw_split.conf
       - DTC_OVERLAY_FILE=./boards/nrf52833dk_nrf52833_df.overlay
   sample.bluetooth.hci_uart.nrf54l15.all:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -100,6 +122,8 @@ tests:
       - EXTRA_CONF_FILE=overlay-all-bt_ll_sw_split.conf
       - DTC_OVERLAY_FILE=./boards/nrf54l15dk_nrf54l15_cpuapp_df.overlay
   sample.bluetooth.hci_uart.nrf54lm20a.all:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54lm20dk/nrf54lm20a/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -116,6 +140,8 @@ tests:
     harness_config:
       bsim_exe_name: samples_bluetooth_hci_uart_prj_conf
   sample.bluetooth.hci_uart.no_blobs:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true
     extra_args:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y

@@ -16,6 +16,7 @@ tests:
     filter: CONFIG_PSA_CRYPTO
     extra_args:
       - EXTRA_DTC_OVERLAY_FILE="test.overlay"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - native_sim
       - native_sim/native/64
@@ -48,6 +49,7 @@ tests:
     extra_args:
       - EXTRA_DTC_OVERLAY_FILE="test.overlay"
       - EXTRA_CONF_FILE="prj_psa_memory_leak.conf"
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - native_sim
       - native_sim/native/64

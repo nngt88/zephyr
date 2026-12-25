@@ -3,6 +3,8 @@ sample:
   name: Bluetooth ISO peripheral (server) sample
 tests:
   sample.bluetooth.iso_peripheral:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     platform_allow: [qemu_x86, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth

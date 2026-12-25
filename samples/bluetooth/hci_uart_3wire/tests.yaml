@@ -3,6 +3,8 @@ sample:
   description: Allows Zephyr to provide Bluetooth connectivity via UART 3Wire
 tests:
   sample.bluetooth.hci_uart_3wire.nrf5:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow:
       - nrf52dk/nrf52832
@@ -11,6 +13,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf52833.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf52833dk_nrf52833_df.overlay
@@ -20,6 +24,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf5340_netcore.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf5340dk/nrf5340/cpunet, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf5340dk_nrf5340_cpunet_df.overlay
@@ -29,6 +35,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf52833.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf52833dk_nrf52833_df.overlay
@@ -39,6 +47,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf5340_netcore.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf5340dk/nrf5340/cpunet, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf5340dk_nrf5340_cpunet_df.overlay
@@ -49,6 +59,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf52833.all:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf52833dk/nrf52833, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
@@ -60,6 +72,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf54l15.df:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf54l15dk_nrf54l15_cpuapp_df.overlay
@@ -69,6 +83,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf54l15.df.iq_report:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     extra_args: DTC_OVERLAY_FILE=./boards/nrf54l15dk_nrf54l15_cpuapp_df.overlay
@@ -79,6 +95,8 @@ tests:
       - uart
       - bluetooth
   sample.bluetooth.hci_uart_3wire.nrf54l15.all:
+    platform_exclude:
+      - mimxrt2660_evk/mimxrt2663/cm85
     harness: bluetooth
     platform_allow: [nrf54l15dk/nrf54l15/cpuapp, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:

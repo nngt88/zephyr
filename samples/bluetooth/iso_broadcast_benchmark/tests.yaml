@@ -3,6 +3,8 @@ sample:
   description: Bluetooth Low Energy ISO Broadcast Benchmark sample
 tests:
   sample.bluetooth.iso_broadcast_benchmark:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     build_only: true
     platform_allow:
       - nrf52840dk/nrf52840

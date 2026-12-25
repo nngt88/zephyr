@@ -2,6 +2,8 @@ sample:
   name: Bluetooth over USB sample
 tests:
   sample.bluetooth.hci_usb:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     harness: bluetooth
     depends_on:
       - usbd

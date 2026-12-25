@@ -7,6 +7,8 @@ common:
 
 tests:
   bluetooth.shell.main:
+    extra_args:
+      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     extra_configs:
       - CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
     platform_allow:

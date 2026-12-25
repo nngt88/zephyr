@@ -15,5 +15,6 @@ tests:
     platform_allow:
       - native_sim/native/64
       - qemu_x86
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - native_sim/native/64

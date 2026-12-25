@@ -19,6 +19,7 @@ tests:
     harness: bluetooth
     platform_allow:
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
   sample.bluetooth.hci_uart_async.bsim:
     depends_on: bsim
     build_only: true

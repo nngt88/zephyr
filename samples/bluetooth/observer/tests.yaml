@@ -11,6 +11,7 @@ tests:
       - qemu_x86
       - nrf52840dk/nrf52840
       - cyw920829m2evk_02/cyw20829b0lkml
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - qemu_cortex_m3
       - nrf52840dk/nrf52840
@@ -20,6 +21,7 @@ tests:
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - qemu_cortex_m3
   sample.bluetooth.observer.extended.bt_ll_sw_split:
@@ -28,6 +30,7 @@ tests:
       - EXTRA_CONF_FILE="overlay-bt_ll_sw_split.conf"
     platform_allow:
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   sample.bluetooth.observer.extended.bbc_microbit.bt_ll_sw_split:
@@ -40,5 +43,6 @@ tests:
       - CONFIG_THREAD_ANALYZER_AUTO_STACK_SIZE=512
     platform_allow:
       - bbc_microbit
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - bbc_microbit

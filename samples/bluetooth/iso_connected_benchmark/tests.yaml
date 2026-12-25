@@ -7,4 +7,5 @@ tests:
     platform_allow:
       - nrf5340dk/nrf5340/cpuapp
       - nrf5340_audio_dk/nrf5340/cpuapp
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth

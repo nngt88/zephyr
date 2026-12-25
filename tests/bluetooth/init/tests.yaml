@@ -53,6 +53,7 @@ tests:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
@@ -64,6 +65,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
@@ -73,6 +75,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
@@ -82,6 +85,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
@@ -92,6 +96,7 @@ tests:
     platform_allow:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
@@ -102,6 +107,7 @@ tests:
     platform_allow:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
@@ -114,6 +120,7 @@ tests:
       - nrf5340dk/nrf5340/cpunet
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf5340dk/nrf5340/cpunet
   bluetooth.init.test_ctlr_ticker:
@@ -122,6 +129,7 @@ tests:
     platform_allow:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
   bluetooth.init.test_ctlr_broadcaster:
@@ -131,6 +139,7 @@ tests:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
   bluetooth.init.test_ctlr_observer:
@@ -140,6 +149,7 @@ tests:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
   bluetooth.init.test_ctlr_central:
@@ -149,6 +159,7 @@ tests:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
       - rv32m1_vega/openisa_rv32m1/ri5cy
@@ -159,6 +170,7 @@ tests:
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52dk/nrf52832
       - rv32m1_vega/openisa_rv32m1/ri5cy
@@ -168,6 +180,7 @@ tests:
       - CONFIG_BT_CTLR_CRYPTO=n
     platform_allow:
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   bluetooth.init.test_ctlr_broadcaster_ext:
@@ -176,6 +189,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -185,6 +199,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -194,6 +209,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -203,6 +219,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -212,6 +229,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -221,6 +239,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -230,6 +249,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -239,6 +259,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -248,6 +269,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -257,6 +279,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -266,6 +289,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -275,6 +299,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -284,6 +309,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
       - nrf51dk/nrf51822
@@ -304,12 +330,14 @@ tests:
     platform_allow:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   bluetooth.init.test_llcp.rv32m1:
     extra_args: CONF_FILE=prj_llcp.conf
     platform_allow:
       - rv32m1_vega/openisa_rv32m1/ri5cy
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - rv32m1_vega/openisa_rv32m1/ri5cy
   bluetooth.init.test_host_6_x:
@@ -317,6 +345,7 @@ tests:
     platform_allow:
       - qemu_cortex_m3
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   bluetooth.init.test_scan_ext_fp:
@@ -324,5 +353,6 @@ tests:
     platform_allow:
       - qemu_cortex_m3
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840

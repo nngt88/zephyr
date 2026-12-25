@@ -4,7 +4,7 @@ sample:
 tests:
   sample.bluetooth.iso_central:
     harness: bluetooth
-    platform_allow: qemu_x86
+    platform_allow: [qemu_x86, mimxrt2660_evk/mimxrt2663/cm85]
     integration_platforms:
       - qemu_x86
     tags: bluetooth
@@ -15,6 +15,7 @@ tests:
       - qemu_x86
       - nrf52_bsim
       - nrf52833dk/nrf52833
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52833dk/nrf52833
     extra_args: EXTRA_CONF_FILE=overlay-bt_ll_sw_split.conf

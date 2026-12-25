@@ -6,6 +6,7 @@ tests:
     platform_allow:
       - qemu_cortex_m3
       - qemu_x86
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
@@ -13,6 +14,7 @@ tests:
     platform_allow:
       - mimxrt1170_evk@B/mimxrt1176/cm7
       - sf32lb52_devkit_lcd
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags:
       - bluetooth
       - i2s
@@ -23,6 +25,7 @@ tests:
   sample.bluetooth.classic.a2dp.source.nxp_m2_2el_wifi_bt.no_blobs:
     platform_allow:
       - mimxrt1060_evk@C/mimxrt1062/qspi
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags:
       - bluetooth
       - i2s

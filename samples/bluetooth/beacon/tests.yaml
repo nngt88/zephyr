@@ -12,6 +12,7 @@ tests:
       - ophelia4ev/nrf54l15/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
       - cyw920829m2evk_02/cyw20829b0lkml
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
@@ -25,6 +26,7 @@ tests:
     harness: bluetooth
     platform_allow:
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
     tags: bluetooth

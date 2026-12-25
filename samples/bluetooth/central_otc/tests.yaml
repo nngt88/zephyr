@@ -7,6 +7,7 @@ tests:
       - nrf21540dk/nrf52840
       - nrf52840dk/nrf52840
       - nrf52833dk/nrf52833
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - nrf21540dk/nrf52840

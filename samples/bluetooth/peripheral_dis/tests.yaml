@@ -9,6 +9,7 @@ tests:
       - qemu_x86
       - ophelia4ev/nrf54l15/cpuapp
       - cyw920829m2evk_02/cyw20829b0lkml
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3

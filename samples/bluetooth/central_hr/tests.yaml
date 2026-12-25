@@ -9,6 +9,7 @@ tests:
     harness: bluetooth
     platform_allow:
       - bbc_microbit
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - bbc_microbit
     extra_args: CONF_FILE=prj_minimal.conf
@@ -19,6 +20,7 @@ tests:
       - nrf52_bsim
       - nrf52dk/nrf52832
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52_bsim
       - nrf52dk/nrf52832
@@ -30,6 +32,7 @@ tests:
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp
       - nrf5340dk/nrf5340/cpuapp
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf5340bsim/nrf5340/cpuapp
       - nrf5340dk/nrf5340/cpuapp
@@ -43,6 +46,7 @@ tests:
       - nrf52_bsim
       - nrf52dk/nrf52832
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52_bsim
       - nrf52dk/nrf52832
@@ -54,6 +58,7 @@ tests:
     platform_allow:
       - nrf5340bsim/nrf5340/cpuapp
       - nrf5340dk/nrf5340/cpuapp
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf5340bsim/nrf5340/cpuapp
       - nrf5340dk/nrf5340/cpuapp

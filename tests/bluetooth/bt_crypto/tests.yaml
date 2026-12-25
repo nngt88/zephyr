@@ -21,6 +21,7 @@ tests:
       - qemu_cortex_m3
       - nrf5340dk/nrf5340/cpuapp/ns
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - native_sim
     tags: bluetooth

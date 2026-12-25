@@ -6,6 +6,7 @@ tests:
     harness: bluetooth
     platform_allow:
       - nrf52840dk/nrf52840
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
     tags: bluetooth

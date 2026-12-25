@@ -3,5 +3,5 @@ sample:
 tests:
   sample.bluetooth.extended_advertising.scanner:
     harness: bluetooth
-    platform_allow: nrf52840dk/nrf52840
+    platform_allow: [nrf52840dk/nrf52840, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth

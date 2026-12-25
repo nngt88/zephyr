@@ -9,6 +9,7 @@ tests:
       - qemu_x86
       - nrf51dk/nrf51822
       - nrf52dk/nrf52832
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
@@ -21,6 +22,7 @@ tests:
       - mimxrt1060_evk@B/mimxrt1062/qspi
       - mimxrt1060_evk@C/mimxrt1062/qspi
       - frdm_k64f
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     extra_args: SHIELD=frdm_kw41z
     integration_platforms:
@@ -33,6 +35,7 @@ tests:
     platform_allow:
       - rd_rw612_bga
       - frdm_rw612
+      - mimxrt2660_evk/mimxrt2663/cm85
     extra_configs:
       - CONFIG_NXP_MONOLITHIC_NBU=n
   sample.bluetooth.peripheral_ht.nxp_nw612:
@@ -40,6 +43,7 @@ tests:
     harness: bluetooth
     platform_allow:
       - mimxrt1170_evk@B/mimxrt1176/cm7
+      - mimxrt2660_evk/mimxrt2663/cm85
     extra_configs:
       - CONFIG_BUILD_ONLY_NO_BLOBS=y
 

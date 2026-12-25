@@ -12,6 +12,7 @@ tests:
       - kit_pse84_eval/pse846gps2dbzc4a/m33
       - kit_pse84_eval/pse846gps2dbzc4a/m33/ns
       - kit_pse84_eval/pse846gps2dbzc4a/m55
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
@@ -22,5 +23,6 @@ tests:
     platform_allow:
       - rd_rw612_bga
       - frdm_rw612
+      - mimxrt2660_evk/mimxrt2663/cm85
     extra_configs:
       - CONFIG_NXP_MONOLITHIC_NBU=n

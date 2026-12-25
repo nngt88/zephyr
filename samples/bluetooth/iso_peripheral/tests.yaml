@@ -4,7 +4,7 @@ sample:
 tests:
   sample.bluetooth.iso_peripheral:
     harness: bluetooth
-    platform_allow: qemu_x86
+    platform_allow: [qemu_x86, mimxrt2660_evk/mimxrt2663/cm85]
     tags: bluetooth
     integration_platforms:
       - qemu_x86

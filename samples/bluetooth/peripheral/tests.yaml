@@ -7,12 +7,13 @@ tests:
     platform_allow:
       - qemu_x86
       - nucleo_wb55rg
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - qemu_x86
     tags: bluetooth
   sample.bluetooth.peripheral.x_nucleo_idb05a1_shield:
     harness: bluetooth
-    platform_allow: nucleo_l4r5zi
+    platform_allow: [nucleo_l4r5zi, mimxrt2660_evk/mimxrt2663/cm85]
     depends_on:
       - arduino_spi
       - arduino_gpio
@@ -38,4 +39,5 @@ tests:
       - frdm_mcxw72
       - frdm_mcxw23
       - frdm_rw612
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true

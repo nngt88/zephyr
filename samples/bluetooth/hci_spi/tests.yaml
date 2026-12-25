@@ -7,6 +7,7 @@ tests:
     platform_allow:
       - 96b_carbon/nrf51822
       - nrf51dk/nrf51822
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - 96b_carbon/nrf51822
       - nrf51dk/nrf51822

@@ -7,6 +7,7 @@ tests:
       - qemu_cortex_m3
       - qemu_x86
       - cyw920829m2evk_02/cyw20829b0lkml
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
@@ -24,6 +25,7 @@ tests:
       - xg24_rb4187c/efr32mg24b220f1536im48
       - xg27_dk2602a/efr32bg27c140f768im40
       - xg29_rb4412a/efr32mg29b140f1024im40
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true
   sample.bluetooth.central.64b_ts:
     extra_args:
@@ -33,4 +35,5 @@ tests:
       - CONFIG_LOG_TIMESTAMP_64BIT=y
     platform_allow:
       - qemu_cortex_m3
+      - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true

@@ -9,6 +9,7 @@ tests:
       - nrf52840dk/nrf52840
       - nrf5340dk/nrf5340/cpuapp/ns
       - esp32c6_devkitc/esp32c6/hpcore
+      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - qemu_x86
       - bbc_microbit

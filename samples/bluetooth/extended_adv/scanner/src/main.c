@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <string.h>
+
 #include <zephyr/kernel.h>
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/conn.h>
@@ -75,11 +77,27 @@ BT_CONN_CB_DEFINE(conn_cb) = {
 };
 
 
+static bool matches_sample_ad(const struct net_buf_simple *buf)
+{
+	/* Expect one Complete Local Name AD element without a NUL. */
+	static const char name[] = "test_ext_adv";
+
+	return buf->len == sizeof(name) + 1 && buf->data[0] == sizeof(name) &&
+	       buf->data[1] == BT_DATA_NAME_COMPLETE &&
+	       memcmp(&buf->data[2], name, sizeof(name) - 1) == 0;
+}
+
 static void scan_recv(const struct bt_le_scan_recv_info *info, struct net_buf_simple *buf)
 {
 	if (info->adv_type == BT_GAP_ADV_TYPE_EXT_ADV &&
 	    info->adv_props & BT_GAP_ADV_PROP_EXT_ADV &&
 	    info->adv_props & BT_GAP_ADV_PROP_CONNECTABLE) {
+		if (IS_ENABLED(CONFIG_SAMPLE_EXT_ADV_VERIFY_PAYLOAD) &&
+		    ((info->adv_props & BT_GAP_ADV_PROP_SCAN_RESPONSE) ||
+		     !matches_sample_ad(buf))) {
+			return;
+		}
+
 		/* Attempt connection request for device with extended advertisements */
 		memcpy(&ext_addr, info->addr, sizeof(ext_addr));
 		raise_evt(BT_SAMPLE_EVT_EXT_ADV_FOUND);
@@ -153,6 +171,9 @@ int main(void)
 		if (atomic_test_and_clear_bit(evt_bitmask, BT_SAMPLE_EVT_EXT_ADV_FOUND) &&
 		    app_st == BT_SAMPLE_ST_SCANNING) {
 
+			if (IS_ENABLED(CONFIG_SAMPLE_EXT_ADV_VERIFY_PAYLOAD)) {
+				printk("Extended advertising payload verified: test_ext_adv\n");
+			}
 			printk("Found extended advertisement packet!\n");
 			app_st = BT_SAMPLE_ST_CONNECTING;
 			err = attempt_connection();

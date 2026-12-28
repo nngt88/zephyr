@@ -378,41 +378,40 @@ tests:
   bluetooth.init.test_llcp:
     extra_args:
       - CONF_FILE=prj_llcp.conf
-      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     extra_configs:
       - CONFIG_SOC_FLASH_NRF_RADIO_SYNC_TICKER=y
     platform_allow:
       - nrf52840dk/nrf52840
       - nrf52dk/nrf52832
-      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   bluetooth.init.test_llcp.rv32m1:
     extra_args:
       - CONF_FILE=prj_llcp.conf
-      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - rv32m1_vega/openisa_rv32m1/ri5cy
-      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - rv32m1_vega/openisa_rv32m1/ri5cy
   bluetooth.init.test_host_6_x:
     extra_args:
       - CONF_FILE=prj_host_6_x.conf
-      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - nrf52840dk/nrf52840
-      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
   bluetooth.init.test_scan_ext_fp:
     extra_args:
       - CONF_FILE=prj_scan_ext_fp.conf
-      - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     platform_allow:
       - qemu_cortex_m3
       - nrf52840dk/nrf52840
-      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - nrf52840dk/nrf52840
+  bluetooth.init.rt2660_iw612:
+    build_only: false
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    harness: ztest
+    timeout: 60

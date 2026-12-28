@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Bluetooth: Extended Advertising Scanner"
+
+config SAMPLE_EXT_ADV_VERIFY_PAYLOAD
+	bool "Verify the sample advertiser's payload"
+	help
+	  Only connect on an extended advertising report with the exact
+	  advertising payload sent by the peer sample. Used by the Multi-DUT
+	  hardware test.
+
+source "Kconfig.zephyr"

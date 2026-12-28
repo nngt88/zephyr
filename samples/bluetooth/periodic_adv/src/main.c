@@ -9,7 +9,12 @@
 static uint8_t mfg_data[] = { 0xff, 0xff, 0x00 };
 
 static const struct bt_data per_adv_ad[] = {
-	BT_DATA(BT_DATA_MANUFACTURER_DATA, mfg_data, 3),
+	BT_DATA(BT_DATA_MANUFACTURER_DATA, mfg_data, sizeof(mfg_data)),
+};
+
+static const struct bt_data test_per_adv_ad[] = {
+	BT_DATA_BYTES(BT_DATA_MANUFACTURER_DATA,
+		      0xff, 0xff, 0x52, 0x54, 0x26, 0x60),
 };
 
 static const struct bt_data ad[] = {
@@ -18,6 +23,9 @@ static const struct bt_data ad[] = {
 
 int main(void)
 {
+	const bool test_peer = IS_ENABLED(CONFIG_SAMPLE_PERIODIC_ADV_TEST_PEER);
+	const struct bt_le_adv_param *param =
+		test_peer ? BT_LE_EXT_ADV_NCONN_IDENTITY : BT_LE_EXT_ADV_NCONN;
 	struct bt_le_ext_adv *adv;
 	int err;
 
@@ -30,8 +38,8 @@ int main(void)
 		return 0;
 	}
 
-	/* Create a non-connectable advertising set */
-	err = bt_le_ext_adv_create(BT_LE_EXT_ADV_NCONN, NULL, &adv);
+	/* Use the identity address for the test peer across restarts. */
+	err = bt_le_ext_adv_create(param, NULL, &adv);
 	if (err) {
 		printk("Failed to create advertising set (err %d)\n", err);
 		return 0;
@@ -52,6 +60,16 @@ int main(void)
 		return 0;
 	}
 
+	if (test_peer) {
+		err = bt_le_per_adv_set_data(adv, test_per_adv_ad,
+					     ARRAY_SIZE(test_per_adv_ad));
+		if (err) {
+			printk("Test periodic data setup failed (err %d)\n",
+			       err);
+			return 0;
+		}
+	}
+
 	/* Enable Periodic Advertising */
 	err = bt_le_per_adv_start(adv);
 	if (err) {
@@ -69,8 +87,24 @@ int main(void)
 		}
 		printk("done.\n");
 
+		if (test_peer) {
+			struct bt_le_ext_adv_info info;
+
+			err = bt_le_ext_adv_get_info(adv, &info);
+			if (err) {
+				printk("Advertiser info failed (%d)\n", err);
+				return 0;
+			}
+			printk("Periodic test advertiser: %s SID %u\n",
+			       bt_addr_le_str(info.addr), info.sid);
+		}
+
 		for (int i = 0; i < 3; i++) {
 			k_sleep(K_SECONDS(10));
+
+			if (test_peer) {
+				continue;
+			}
 
 			mfg_data[2]++;
 

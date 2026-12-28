@@ -28,3 +28,15 @@ tests:
     integration_platforms:
       - nrf52dk/nrf52832
       - nrf52840dk/nrf52840
+  sample.bluetooth.broadcaster_multiple.rt2660_iw612_startup:
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    timeout: 30
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - '^Started Extended Advertising Set 0\.$'
+        - '^Started Extended Advertising Set 1\.$'

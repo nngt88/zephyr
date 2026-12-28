@@ -41,6 +41,18 @@ static uint8_t notify_func(struct bt_conn *conn,
 
 	printk("[NOTIFICATION] data %p length %u\n", data, length);
 
+	if (IS_ENABLED(CONFIG_SAMPLE_HRS_VERIFY_MEASUREMENTS)) {
+		const uint8_t *measurement = data;
+
+		/* Expect sensor-contact flags and an 8-bit sample value. */
+		if (length == 2U && measurement[0] == 0x06U &&
+		    measurement[1] >= 90U && measurement[1] < 160U) {
+			printk("HRS measurement: %u\n", measurement[1]);
+		} else {
+			printk("HRS measurement invalid\n");
+		}
+	}
+
 	total_rx_count++;
 
 	return BT_GATT_ITER_CONTINUE;

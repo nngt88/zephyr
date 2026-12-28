@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Bluetooth: L2CAP CoC Acceptor"
+
+config SAMPLE_L2CAP_COC_VERIFY_PAYLOAD
+	bool "Verify the initiator's sample payload"
+	help
+	  Report whether the complete received SDU matches the payload sent by
+	  the initiator sample. Used by the Multi-DUT hardware test.
+
+source "Kconfig.zephyr"

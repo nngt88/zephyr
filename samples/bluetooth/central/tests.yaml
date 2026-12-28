@@ -39,3 +39,17 @@ tests:
     platform_allow:
       - qemu_cortex_m3
     build_only: true
+  # Verifies scan startup only; no connection to a peer is required.
+  sample.bluetooth.central.rt2660_iw612_startup:
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    tags: bluetooth
+    timeout: 30
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - '^Bluetooth initialized$'
+        - '^Scanning successfully started$'

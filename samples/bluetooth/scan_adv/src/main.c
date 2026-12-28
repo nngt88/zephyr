@@ -33,6 +33,7 @@ int main(void)
 		.interval   = 0x0010,
 		.window     = 0x0010,
 	};
+	bool startup_reported = false;
 	int err;
 
 	printk("Starting Scanner/Advertiser Demo\n");
@@ -61,6 +62,11 @@ int main(void)
 		if (err) {
 			printk("Advertising failed to start (err %d)\n", err);
 			return 0;
+		}
+
+		if (!startup_reported) {
+			printk("Scanning and advertising successfully started\n");
+			startup_reported = true;
 		}
 
 		k_sleep(K_MSEC(400));

@@ -12,3 +12,12 @@ tests:
     timeout: 360
     integration_platforms:
       - nrf51dk/nrf51822
+  bluetooth.adv.rt2660_iw612:
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args:
+      - SHIELD=nxp_m2_2el_wifi_bt
+      - EXTRA_CFLAGS=-DADV_TEST_UPDATE_DURATION_MS=1000
+    tags: bluetooth
+    harness: ztest
+    timeout: 60

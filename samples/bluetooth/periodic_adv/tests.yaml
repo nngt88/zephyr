@@ -14,3 +14,28 @@ tests:
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
+  sample.bluetooth.periodic_adv.rt2660_iw612_startup:
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    tags: bluetooth
+    timeout: 45
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - '^Start Extended Advertising\.\.\.done\.$'
+        - '^Set Periodic Advertising Data\.\.\.done\.$'
+
+  sample.bluetooth.periodic_adv.rt2660_iw612_peer:
+    # Firmware dependency of the periodic_sync Multi-DUT scenario.
+    platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
+    integration_platforms: [mimxrt2660_evk/mimxrt2663/cm85]
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    extra_configs:
+      - CONFIG_SAMPLE_PERIODIC_ADV_TEST_PEER=y
+      - CONFIG_BT_DEVICE_NAME="RT2660 IW612 Periodic Peer"
+    build_only: true
+    tags: [bluetooth, multidut]
+    harness: bluetooth

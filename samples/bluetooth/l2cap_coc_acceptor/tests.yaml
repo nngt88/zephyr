@@ -12,3 +12,21 @@ tests:
     integration_platforms:
       - qemu_x86
     tags: bluetooth
+
+  sample.bluetooth.l2cap_coc_acceptor.rt2660_iw612:
+    platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
+    integration_platforms: [mimxrt2660_evk/mimxrt2663/cm85]
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    extra_configs:
+      - CONFIG_SAMPLE_L2CAP_COC_VERIFY_PAYLOAD=y
+    tags: [bluetooth, multidut]
+    timeout: 180
+    harness: pytest
+    harness_config:
+      fixture: rt2660_iw612_rf_isolated
+      pytest_root:
+        - pytest/test_rt2660_iw612_coc.py
+      required_devices:
+        - application: sample.bluetooth.l2cap_coc_initiator.rt2660_iw612_peer
+          path: ../l2cap_coc_initiator
+          fixture: [rt2660_iw612_rf_isolated]

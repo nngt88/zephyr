@@ -13,3 +13,12 @@ tests:
     tags: bluetooth
     integration_platforms:
       - qemu_cortex_m3
+
+  sample.bluetooth.peripheral_mtu_update.rt2660_iw612_peer:
+    # Firmware dependency of the central's Multi-DUT scenario.
+    platform_allow: [mimxrt2660_evk/mimxrt2663/cm85]
+    integration_platforms: [mimxrt2660_evk/mimxrt2663/cm85]
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    build_only: true
+    tags: [bluetooth, multidut]
+    harness: bluetooth

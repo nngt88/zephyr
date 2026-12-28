@@ -17,5 +17,8 @@ ZTEST_SUITE(test_bluetooth_init, NULL, NULL, NULL, NULL, NULL);
 
 ZTEST(test_bluetooth_init, test_init)
 {
-	zassert_false(bt_enable(NULL), "Bluetooth init failed");
+	int err = bt_enable(NULL);
+
+	zassert_ok(err, "Bluetooth init failed (err %d)", err);
+	zassert_true(bt_is_ready(), "Bluetooth is not ready after init");
 }

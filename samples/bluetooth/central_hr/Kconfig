@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Bluetooth: Central Heart Rate"
+
+config SAMPLE_HRS_VERIFY_MEASUREMENTS
+	bool "Validate Peripheral HR sample's simulated measurements"
+	help
+	  Check the received flags and sample's 8-bit measurement range in the
+	  notification callback. Enable only for the paired hardware test.
+
+source "Kconfig.zephyr"

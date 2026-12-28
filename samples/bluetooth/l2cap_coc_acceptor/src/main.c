@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <string.h>
+
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/l2cap.h>
@@ -100,6 +102,15 @@ BT_CONN_CB_DEFINE(conn_callbacks) = {
 static int l2cap_recv(struct bt_l2cap_chan *chan, struct net_buf *buf)
 {
 	printk("L2CAP channel received %u bytes\n", buf->len);
+
+	if (IS_ENABLED(CONFIG_SAMPLE_L2CAP_COC_VERIFY_PAYLOAD)) {
+		static const char expected[] = "Hello from client";
+		bool match = buf->len == sizeof(expected) - 1U &&
+			     memcmp(buf->data, expected, buf->len) == 0;
+
+		printk("L2CAP payload %s\n", match ? "verified" : "mismatch");
+	}
+
 	/* For synchronous processing, return 0 and the stack frees buf. */
 	return 0;
 }

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Bluetooth: Periodic Advertising"
+
+config SAMPLE_PERIODIC_ADV_TEST_PEER
+	bool "Use fixed periodic data for the Multi-DUT test peer"
+	help
+	  Advertise a fixed manufacturer payload from the start and log the
+	  advertising address and SID for the synchronization test.
+
+source "Kconfig.zephyr"

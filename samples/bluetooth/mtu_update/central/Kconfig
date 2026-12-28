@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Bluetooth: Central MTU Update"
+
+config SAMPLE_MTU_UPDATE_VERIFY_PAYLOAD
+	bool "Verify the peripheral's notification payload"
+	help
+	  Check the length and full contents of the first notification received
+	  from the peripheral. Used by the Multi-DUT hardware test.
+
+source "Kconfig.zephyr"

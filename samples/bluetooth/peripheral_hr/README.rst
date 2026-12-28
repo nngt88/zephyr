@@ -38,3 +38,15 @@ Building a minimal variant for bbc_microbit
    :board: bbc_microbit
    :goals: build
    :gen-args: -DCONF_FILE=prj_minimal.conf -DEXTRA_CONF_FILE=overlay-bt_ll_sw_split-minimal.conf
+
+RT2660 with IW612
+-----------------
+
+``sample.bluetooth.peripheral_hr.rt2660_iw612_startup`` requires one board
+and checks advertising startup only. ``sample.bluetooth.peripheral_hr.rt2660_iw612``
+requires two boards with the IW612 shield and distinct runner IDs and consoles.
+Assign both boards the same hardware-map fixture parameter, for example
+``rt2660_iw612_rf_isolated:cell-a``. Keep other Heart Rate advertisers and
+clients out of that RF cell so the central connects to the intended peer.
+The paired test checks subscription and three consecutive simulated heart-rate
+measurements on the central, including the format of the received payload.

@@ -46,3 +46,17 @@ tests:
       - frdm_rw612
       - mimxrt2660_evk/mimxrt2663/cm85
     build_only: true
+  # Verifies advertising startup only, not GATT traffic.
+  sample.bluetooth.peripheral.rt2660_iw612_startup:
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
+    extra_args: SHIELD=nxp_m2_2el_wifi_bt
+    tags: bluetooth
+    timeout: 30
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - '^Bluetooth initialized$'
+        - '^Advertising successfully started$'

@@ -10,12 +10,13 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/bluetooth/bluetooth.h>
+#include <zephyr/sys/atomic.h>
 #include <zephyr/sys/util.h>
 
 #define TIMEOUT_SYNC_CREATE K_SECONDS(10)
 #define NAME_LEN            30
 
-static bool         per_adv_found;
+static atomic_t     per_adv_found;
 static bt_addr_le_t per_addr;
 static uint16_t per_adv_sync_timeout;
 static uint8_t      per_sid;
@@ -96,11 +97,10 @@ static void scan_recv(const struct bt_le_scan_recv_info *info,
 	       phy2str(info->primary_phy), phy2str(info->secondary_phy),
 	       info->interval, info->interval * 5 / 4, info->sid);
 
-	if (!per_adv_found && info->interval) {
+	/* Latch one candidate per attempt, including during scan startup. */
+	if (info->interval && atomic_cas(&per_adv_found, 0, 1)) {
 		uint32_t interval_us;
 		uint32_t timeout;
-
-		per_adv_found = true;
 
 		/* Add retries and convert to unit in 10's of ms */
 		interval_us = BT_GAP_PER_ADV_INTERVAL_TO_US(info->interval);
@@ -128,10 +128,11 @@ static struct bt_le_scan_cb scan_callbacks = {
 static void sync_cb(struct bt_le_per_adv_sync *sync,
 		    struct bt_le_per_adv_sync_synced_info *info)
 {
-	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s synced, "
+	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s SID %u synced, "
 	       "Interval 0x%04x (%u ms), PHY %s\n",
 	       bt_le_per_adv_sync_get_index(sync), bt_addr_le_str(info->addr),
-	       info->interval, info->interval * 5 / 4, phy2str(info->phy));
+	       info->sid, info->interval, info->interval * 5 / 4,
+	       phy2str(info->phy));
 
 	k_sem_give(&sem_per_sync);
 }
@@ -139,8 +140,9 @@ static void sync_cb(struct bt_le_per_adv_sync *sync,
 static void term_cb(struct bt_le_per_adv_sync *sync,
 		    const struct bt_le_per_adv_sync_term_info *info)
 {
-	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s sync terminated\n",
-	       bt_le_per_adv_sync_get_index(sync), bt_addr_le_str(info->addr));
+	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s SID %u sync terminated\n",
+	       bt_le_per_adv_sync_get_index(sync), bt_addr_le_str(info->addr),
+	       info->sid);
 
 	k_sem_give(&sem_per_sync_lost);
 }
@@ -153,10 +155,11 @@ static void recv_cb(struct bt_le_per_adv_sync *sync,
 
 	bin2hex(buf->data, buf->len, data_str, sizeof(data_str));
 
-	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s, tx_power %i, "
+	printk("PER_ADV_SYNC[%u]: [DEVICE]: %s SID %u, tx_power %i, "
 	       "RSSI %i, CTE %u, data length %u, data: %s\n",
-	       bt_le_per_adv_sync_get_index(sync), bt_addr_le_str(info->addr), info->tx_power,
-	       info->rssi, info->cte_type, buf->len, data_str);
+	       bt_le_per_adv_sync_get_index(sync), bt_addr_le_str(info->addr),
+	       info->sid, info->tx_power, info->rssi, info->cte_type,
+	       buf->len, data_str);
 }
 
 static struct bt_le_per_adv_sync_cb sync_callbacks = {
@@ -226,7 +229,6 @@ int main(void)
 #endif /* CONFIG_PER_BLINK_LED0 */
 
 		printk("Waiting for periodic advertising...\n");
-		per_adv_found = false;
 		err = k_sem_take(&sem_per_adv, K_FOREVER);
 		if (err) {
 			printk("failed (err %d)\n", err);
@@ -258,6 +260,12 @@ int main(void)
 				printk("failed (err %d)\n", err);
 				return 0;
 			}
+			printk("success.\n");
+
+			/* Drop notifications from the previous attempt. */
+			k_sem_reset(&sem_per_sync);
+			k_sem_reset(&sem_per_sync_lost);
+			atomic_clear(&per_adv_found);
 			continue;
 		}
 		printk("Periodic sync established.\n");
@@ -278,5 +286,6 @@ int main(void)
 			return 0;
 		}
 		printk("Periodic sync lost.\n");
+		atomic_clear(&per_adv_found);
 	} while (true);
 }

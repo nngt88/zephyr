@@ -58,7 +58,7 @@ tests:
     platform_exclude:
       - qemu_cortex_m3
     extra_args:
-      - EXTRA_DTC_OVERLAY_FILE="playback.overlay"
+      - platform:native_sim:EXTRA_DTC_OVERLAY_FILE="playback.overlay"
       - platform:mimxrt2660_evk/mimxrt2663/cm85:SHIELD=nxp_m2_2el_wifi_bt
     extra_configs:
       - CONFIG_FPU=y

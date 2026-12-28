@@ -21,7 +21,14 @@ tests:
       - qemu_cortex_m3
       - nrf5340dk/nrf5340/cpuapp/ns
       - nrf52840dk/nrf52840
-      - mimxrt2660_evk/mimxrt2663/cm85
     integration_platforms:
       - native_sim
+    tags: bluetooth
+  bluetooth.bt_crypto.psa.rt2660:
+    build_only: true
+    filter: CONFIG_PSA_CRYPTO
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="test.overlay"
+    platform_allow:
+      - mimxrt2660_evk/mimxrt2663/cm85
     tags: bluetooth

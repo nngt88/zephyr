@@ -48,5 +48,6 @@ requires two boards with the IW612 shield and distinct runner IDs and consoles.
 Assign both boards the same hardware-map fixture parameter, for example
 ``rt2660_iw612_rf_isolated:cell-a``. Keep other Heart Rate advertisers and
 clients out of that RF cell so the central connects to the intended peer.
-The paired smoke test requires one decoded heart-rate notification on the
-central, regardless of the simulated value.
+The paired test checks the connected peer's scan result, both connections,
+subscription and CCC enable, and one valid heart-rate measurement. It then
+watches the link for three seconds without pinning a heart-rate value.

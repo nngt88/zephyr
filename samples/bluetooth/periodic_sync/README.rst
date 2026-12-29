@@ -41,6 +41,6 @@ shield. Both hardware-map entries must provide the ``rt2660_iw612_rf_isolated``
 fixture. Twister flashes ``sample.bluetooth.periodic_adv.rt2660_iw612_peer``
 on the second board via ``required_devices``.
 
-The smoke test requires a nonempty periodic receive report from the paired
-advertiser address and SID. It allows time for the next advertising window
-and does not require exact payload bytes or intermediate sync logs.
+The test checks the named scan result and sync establishment for the paired
+advertiser address and SID. It verifies the eight-byte periodic AD on the
+same sync index and watches for sync loss for three seconds.

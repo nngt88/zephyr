@@ -15,6 +15,7 @@ not a fixed Bluetooth address. Keep the two boards close enough for the
 central's RSSI filter (at least -50 dBm) and capture both serial consoles from
 reset.
 
-The smoke test requires one ATT notification with more than 20 data bytes
-on the central, exceeding the payload limit of the default ATT MTU. It does
-not require an exact negotiated MTU or compare individual payload bytes.
+The test checks the connected peer's scan result, connection, subscription,
+MTU exchange, and verification of the sample's 100-byte notification. It
+requires an MTU large enough for the notification but does not pin the
+negotiated value. The ACL is observed for another three seconds.

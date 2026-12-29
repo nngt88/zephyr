@@ -1,15 +1,23 @@
 # SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
 
-from twister_harness import DeviceAdapter
-
-
-def test_heart_rate_notifications(duts: list[DeviceAdapter]):
-    """Receive a decoded heart-rate notification."""
-    _, central = duts
-
-    # Ignore output left over from before this flash/reset.
-    for dut in duts:
-        dut.readlines_until(regex=r"\*\*\* Booting Zephyr OS build ", timeout=10)
-
-    central.readlines_until(regex=r"^HRS measurement: \d+$", timeout=90)
+def test_heart_rate_notifications(rt2660_console):
+    """Verify subscription and a valid Heart Rate Service measurement."""
+    rejected = (
+        r"^Disconnected\b",
+        r"^Subscribe failed\b",
+        r"^Pairing cancelled:",
+        r"^HRS measurement invalid$",
+    )
+    rt2660_console.require(
+        [
+            (0, r"^Connected$"),
+            (0, r"^HRS notification status changed: enabled$"),
+            (1, r"^Connected: "),
+            (1, r"^\[SUBSCRIBED\]$"),
+            (1, r"^HRS measurement: \d+$"),
+        ],
+        reject=rejected,
+    )
+    rt2660_console.require_connected_scan(1)
+    rt2660_console.watch(rejected)

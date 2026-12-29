@@ -14,6 +14,7 @@ by fixture parameter, not by Bluetooth address. The sample name in the
 advertisement verifies payload content, not peer identity. Capture both serial
 consoles from reset.
 
-The scanner still filters for connectable extended advertisements carrying
-the sample name. The smoke test checks the scanner connects, disconnects,
-and connects again, without checking internal restart or scan logs.
+The test checks the named extended advertisement, successful connections
+on both boards, and the advertiser's planned disconnect after five seconds
+on each of two cycles. An early link loss or unexpected disconnect reason
+fails the test.

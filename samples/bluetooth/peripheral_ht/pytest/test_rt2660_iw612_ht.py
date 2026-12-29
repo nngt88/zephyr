@@ -1,16 +1,19 @@
 # SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
 
-from twister_harness import DeviceAdapter
-
-
-def test_ht_temperature_indication(duts: list[DeviceAdapter]):
-    """Receive a temperature indication and an ATT confirmation."""
-    peripheral, central = duts
-
-    # Ignore output left over from before this flash/reset.
-    for dut in duts:
-        dut.readlines_until(regex=r"\*\*\* Booting Zephyr OS build ", timeout=10)
-
-    central.readlines_until(regex=r"^Temperature [+-]?\d+(?:\.\d+)?C\.$", timeout=90)
-    peripheral.readlines_until(regex=r"^Indication success$", timeout=15)
+def test_ht_temperature_indication(rt2660_console):
+    """Verify subscription, three indications and a stable BLE link."""
+    rejected = (
+        r"^Disconnected\b",
+        r"^Subscribe failed\b",
+        r"^Pairing cancelled:",
+        r"^Indication fail$",
+    )
+    temperature = r"^Temperature [+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?C\.$"
+    rt2660_console.require(
+        [(0, r"^Connected$"), (1, r"^Connected: "), (1, r"^\[SUBSCRIBED\]$")]
+        + [(0, r"^Indication success$"), (1, temperature)] * 3,
+        reject=rejected,
+    )
+    rt2660_console.require_connected_scan(1)
+    rt2660_console.watch(rejected)

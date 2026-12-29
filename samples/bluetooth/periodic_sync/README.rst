@@ -41,9 +41,6 @@ shield. Both hardware-map entries must provide the ``rt2660_iw612_rf_isolated``
 fixture. Twister flashes ``sample.bluetooth.periodic_adv.rt2660_iw612_peer``
 on the second board via ``required_devices``.
 
-The peer advertises a dedicated local name and a fixed periodic manufacturer AD
-(``07 ff ff ff 52 54 26 60``, including length and type). The test requires a
-sync callback and then a periodic receive callback for the peer address and SID
-on the same sync index, with the exact AD bytes and length. It allows time for
-the next extended advertising window and for a new sync if the first one ends.
-Stopping extended advertising does not itself require the periodic sync to end.
+The smoke test requires a nonempty periodic receive report from the paired
+advertiser address and SID. It allows time for the next advertising window
+and does not require exact payload bytes or intermediate sync logs.

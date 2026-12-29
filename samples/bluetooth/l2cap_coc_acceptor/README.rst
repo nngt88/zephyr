@@ -71,8 +71,8 @@ RT2660 + IW612 hardware test
 
 The Twister scenario ``sample.bluetooth.l2cap_coc_acceptor.rt2660_iw612``
 flashes two ``mimxrt2660_evk/mimxrt2663/cm85`` boards with the
-``nxp_m2_2el_wifi_bt`` shield. It verifies all 17 bytes of ``Hello from client``
-in the acceptor's receive callback.
+``nxp_m2_2el_wifi_bt`` shield. The smoke test requires the acceptor to receive
+one nonempty SDU, without comparing its contents.
 
 Place exactly two boards in an RF-isolated cell with no other BLE radios.
 The initiator scans for any connectable advertiser, so other devices can

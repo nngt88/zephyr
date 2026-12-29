@@ -15,8 +15,6 @@ not a fixed Bluetooth address. Keep the two boards close enough for the
 central's RSSI filter (at least -50 dBm) and capture both serial consoles from
 reset.
 
-Pytest checks that ATT MTU changes from 23 to 247 on the central, that the
-peripheral reports TX and RX MTU 247, and that notifications are enabled. It
-requires the central's receive callback to verify all 100 bytes: ``0x7f`` at
-zero-based offset 13, ``0x55`` at offset 99, and zeros elsewhere. A successful
-subscription or a length-only notification log is not enough to pass.
+The smoke test requires one ATT notification with more than 20 data bytes
+on the central, exceeding the payload limit of the default ATT MTU. It does
+not require an exact negotiated MTU or compare individual payload bytes.

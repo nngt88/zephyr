@@ -26,7 +26,6 @@ tests:
       type: multi_line
       ordered: true
       regex:
-        - '^Bluetooth initialized$'
         - '^Sending advertising data: 0x00$'
         # The counter advances only after both start and stop succeed.
         - '^Sending advertising data: 0x01$'

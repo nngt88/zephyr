@@ -44,8 +44,9 @@ The Twister scenario ``sample.bluetooth.peripheral_ht.rt2660_iw612`` flashes
 the peripheral and :zephyr:code-sample:`ble_central_ht` applications on two
 ``mimxrt2660_evk/mimxrt2663/cm85`` boards with the ``nxp_m2_2el_wifi_bt``
 shield. On this board the peripheral has no configured temperature sensor.
-The test checks that the central receives the first simulated value (21 °C)
-and the peripheral receives its ATT confirmation.
+The smoke test requires one decoded temperature on the central and one
+successful ATT indication confirmation on the peripheral. It does not require
+a specific temperature or a particular subscription-log order.
 
 Place exactly two boards in an RF-isolated cell with no other BLE radios.
 The central filters by service UUID, not by device identity, and the

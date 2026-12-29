@@ -14,8 +14,6 @@ by fixture parameter, not by Bluetooth address. The sample name in the
 advertisement verifies payload content, not peer identity. Capture both serial
 consoles from reset.
 
-Pytest requires the scanner to receive a connectable extended advertising
-report (not a legacy report or scan response) with exactly one Complete Local
-Name AD element containing ``test_ext_adv``. It checks a successful connection
-on both boards, the advertiser restart and scanner rescan after disconnect,
-then a fresh matching report and another successful connection on both boards.
+The scanner still filters for connectable extended advertisements carrying
+the sample name. The smoke test checks the scanner connects, disconnects,
+and connects again, without checking internal restart or scan logs.

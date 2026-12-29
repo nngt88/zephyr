@@ -185,11 +185,14 @@ class HardwareAdapter(DeviceAdapter):
                     log_file.write(stdout_decoded)
             if self.device_config.post_flash_script:
                 self._run_custom_script(self.device_config.post_flash_script, self.base_timeout)
-            if process is not None and process.returncode == 0:
-                logger.debug('Flashing finished')
+            ports = ','.join(cfg.port for cfg in self.device_config.serial_configs if cfg.port)
+            probe = self.device_config.id or '<unknown>'
+            rc = process.returncode if process is not None else None
+            if rc == 0:
+                logger.info('FLASH_OK probe=%s ports=%s rc=%s', probe, ports or '<none>', rc)
             else:
-                msg = f'Could not flash device {self.device_config.id}'
-                logger.error(msg)
+                msg = f'Could not flash device {probe} (ports={ports or "<none>"}, rc={rc})'
+                logger.error('FLASH_FAIL %s', msg)
                 raise TwisterHarnessException(msg)
 
     def _close_device(self) -> None:
